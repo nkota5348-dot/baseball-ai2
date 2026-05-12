@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>野球AIフォーム解析</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>野球AIフォーム解析</h1>
+        
+        <div class="input-area">
+            <input type="file" id="fileInput" accept="video/*">
+            <button id="clearBtn" style="background: #dc3545;">線を消す</button>
+            <button id="aiBtn" style="background: #ffc107; color: black;">AI解析：OFF</button>
+            <button id="skeletonOnlyBtn" style="background: #6f42c1;">骨格のみ：OFF</button>
+        </div>
+        
+        <div class="video-area">
+            <video id="videoPlayer" crossorigin="anonymous" playsinline webkit-playsinline muted></video>
+            <canvas id="paintLayer"></canvas>
+            <canvas id="drawLayer"></canvas>
+        </div>
+
+        <div class="controls">
+            <button id="prevBtn" class="blue-btn">◁戻る</button>
+            <button id="playBtn" class="blue-btn">再生/停止</button>
+            <button id="nextBtn" class="blue-btn">進む▷</button>
+            <button id="speedBtn" style="background: #17a2b8;">速度：1.0x</button>
+            <button id="fullScreenBtn" style="background: #28a745;">全画面</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
